@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>WFH Tracker - Active</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #e6fffa;
+        }
+
+        .box {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .status {
+            font-size: 1.2rem;
+            color: #047857;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .pulse {
+            width: 10px;
+            height: 10px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        button {
+            padding: 8px 16px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="status">
+            <div class="pulse"></div>Tracking Active
+        </div>
+        <p>Your activity counts are being synced securely.</p>
+        <button onclick="logout()">Stop & Logout</button>
+    </div>
+    <script>
+        const { ipcRenderer } = require('electron');
+        function logout() {
+            ipcRenderer.send('logout');
+        }
+    </script>
+</body>
+
+</html>

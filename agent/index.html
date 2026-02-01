@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WFH Tracker - Login</title>
+  <style>
+    body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f2f5; }
+    .box { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 300px; }
+    input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;}
+    button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .error { color: red; font-size: 0.9em; display: none; margin-bottom: 10px;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>WFH Tracker</h2>
+    <div id="error" class="error"></div>
+    <input type="email" id="email" placeholder="Email" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()">Login & Start Tracking</button>
+  </div>
+  <script>
+    const { ipcRenderer } = require('electron');
+    const axios = require('axios'); // Assuming axios is available in renderer context or loaded via preload
+    // Note: In a real app, use ContextBridge. For this demo, nodeIntegration is true.
+
+    async function login() {
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const errorDiv = document.getElementById('error');
+      
+      try {
+        const response = await axios.post('http://localhost:3000/auth/login', { email, password });
+        const { token, user } = response.data;
+        ipcRenderer.send('login-success', { token, user });
+      } catch (err) {
+        errorDiv.textContent = err.response?.data?.error || 'Login failed';
+        errorDiv.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
